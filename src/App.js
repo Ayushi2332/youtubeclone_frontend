@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import Dashboard from "./components/Dashboard/Dashboard";
+import MyVideos from "./components/Dashboard/MyVideos";
+import Home from "./components/Dashboard/Home";
+import Upload from "./components/Dashboard/Upload";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const myRoutes = createBrowserRouter([
+    { path: "/", element: <Signup /> },
+    { path: "/signup", element: <Signup /> },
+    { path: "/login", element: <Login /> },
+    {
+      path: "/dashboard",
+      element: <Dashboard />,
+      children: [
+        { path: "home", Component: Home },
+        { path: "upload", Component: Upload },
+        { path: "my-videos", Component: MyVideos },
+      ],
+    },
+  ]);
+
+  return <RouterProvider router={myRoutes} />;
 }
 
 export default App;
